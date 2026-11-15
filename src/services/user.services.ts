@@ -1,4 +1,4 @@
-import { getAll, getById, create,  deleteUserById,  } from "../repositories/user.repository.js";
+import { getAll, getById, createUser,  deleteUser, updateUser, patchUser,  } from "../repositories/user.repository.js";
 
 export async function findAllUsers() {
     const users = await getAll();
@@ -14,15 +14,33 @@ export async function findById(id: number) {
     return user;
 }
 
-export async function createUser (name: string, email: string) {
-    const newUser = await create (name,email);
-    return  newUser
+export async function createUserById (name: string, email: string) {
+    const user = await createUser (name,email);
+    return  user;
 }
 
-export async function deleteUser (id:number) {
-    const user = await deleteUserById(id);
+export async function deleteUserById (id:number) {
+    const user = await deleteUser(id);
     if(!user){
         throw new Error("user not found");
     }
+    return user;
+}
+
+export async function updateUserById(id:number, name:string, email: string) {
+    const user = await updateUser(id, name, email);
+    if(!user){
+        throw new Error("user not found");
+    }
+    return user;
+
+}
+
+export async function patchUserById(id:number, data: {name?:string; email?: string}) {
+    const user = await patchUser(id, data);
+    if(!user){
+        throw new Error("user not found");
+    }
+
     return user;
 }

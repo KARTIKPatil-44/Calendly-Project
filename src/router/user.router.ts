@@ -1,5 +1,5 @@
 import {Router} from "express";
-import { CreateUser, deleteUserController, findAllUsers, findById } from "../controller/user.controller.js";
+import { CreateUser, deleteUser, findAllUsers, findById, patchUser, updateUser } from "../controller/user.controller.js";
 
 export const userRouter: Router  = Router(); // we will see the router after /users
 
@@ -9,4 +9,8 @@ userRouter.get('/:id',findById ) // if there  is a :id after /api/user and it is
 
 userRouter.post('/', CreateUser) // if there is a nothing after /users and in req body ther is name and email  then its a post request
 
-userRouter.delete('/:id',deleteUserController);
+userRouter.delete('/:id',deleteUser);
+
+userRouter.put('/:id',updateUser);
+
+userRouter.patch('/:id', patchUser);

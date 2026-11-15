@@ -13,17 +13,37 @@ export async function getById(id: number) {
     return user;
 }
 
-export async function create(name:string, email:string) {
-    const [createUser] = await db.insert(users).values({name, email}).returning();
-    return createUser;
+export async function createUser(name:string, email:string) {
+    const [user] = await db.insert(users).values({name, email}).returning();
+    return user;
 
 }
 
-export async function deleteUserById(id: number) {
-    const [deletedUser] = await db
+export async function deleteUser(id: number) {
+    const [user] = await db
         .delete(users)
         .where(eq(users.id, id))
         .returning();
 
-    return deletedUser;
+    return user;
+}
+
+export async function updateUser(id:number, name: string, email: string) {
+    const [user]  = await db
+    .update(users)
+    .set({name, email})
+    .where(eq(users.id, id))
+    .returning();
+
+    return user;
+}
+
+export async function patchUser(id:number, data: {name?:string; email?: string}) {
+    const [user] = await db
+    .update(users)
+    .set(data)
+    .where(eq(users.id, id))
+    .returning();
+
+    return user;
 }
