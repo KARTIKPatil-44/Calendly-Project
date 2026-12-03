@@ -1,5 +1,5 @@
 import {Router} from "express";
-import { CreateUser, deleteUser, findAllUsers, findById, patchUser, updateUser } from "../controller/user.controller.js";
+import { CreateUser, deleteUser, findAllUsers, findById, patchUser, updateUser } from "../controllers/user.controller.js";
 
 export const userRouter: Router  = Router(); // we will see the router after /users
 

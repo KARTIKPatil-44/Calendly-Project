@@ -9,8 +9,8 @@ export async function getAll() {
 }
 
 export async function getById(id: number) {
-    const user = await db.select().from(users).where(eq(users.id, id));
-    return user;
+    const [user] = await db.select().from(users).where(eq(users.id, id));
+    return user ?? null;
 }
 
 export async function createUser(name:string, email:string) {
