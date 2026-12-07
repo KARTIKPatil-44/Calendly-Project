@@ -1,12 +1,12 @@
 import { findAllUsers as findAllUsersService, findById as findByIdService, createUserById as CreateUserService, deleteUserById as deleteUserService, updateUserById, patchUserById } from "../services/user.services.js";
-import { NextFunction, Request, Response } from "express";
+import {  Request, Response } from "express";
 import { sendSuccess } from "../utils/api-response.js";
 
 export async function findAllUsers(_req: Request, res: Response) {
     const response = await findAllUsersService();
    sendSuccess(res, response);
 }
-export async function findById(req: Request, res: Response, next: NextFunction) {
+export async function findById(req: Request, res: Response) {
     const {id} = req.params;
     const response = await findByIdService(Number(id));
     sendSuccess(res,response);
