@@ -8,7 +8,7 @@ interface SuccessPayload<T> {
 }
 
 //Helper Function Signature
-export function sendSuccess<T>(res: Response, data: T,message?: string, statusCode = 200,): void {
+export function sendSuccess<T>(res: Response, data: T,statusCode = 200, message?:string): void {
 
     //Building and Sending the Response
     const body : SuccessPayload<T> = {

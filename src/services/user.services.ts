@@ -1,5 +1,6 @@
-import { getAll, getById, createUser, deleteUser, updateUser, patchUser, } from "../repositories/user.repository.js";
-import { notFound } from "../utils/api-error.js";
+import { CreateUserDto, UpdateUserDto } from "../dtos/user.dto.js";
+import { getAll, getById, create, update, findByEmail, remove, } from "../repositories/user.repository.js";
+import { conflict, notFound } from "../utils/api-error.js";
 
 export async function findAllUsers() {
     const users = await getAll();
@@ -15,33 +16,37 @@ export async function findById(id: number) {
     return user;
 }
 
-export async function createUserById(name: string, email: string) {
-    const user = await createUser(name, email);
-    return user;
-}
-
-export async function deleteUserById(id: number) {
-    const user = await deleteUser(id);
-    if (!user) {
-        throw new Error("user not found");
+export async function createUser(data: CreateUserDto) {
+    // check if user already exists
+    const existingUser = await findByEmail(data.email);
+    if(existingUser) {
+        throw conflict("User already exists");
     }
-    return user;
+    // create user
+    return create(data)
 }
 
-export async function updateUserById(id: number, name: string, email: string) {
-    const user = await updateUser(id, name, email);
-    if (!user) {
-        throw new Error("user not found");
+export async function updateUser(id: number, data: UpdateUserDto) {
+    const user = await getById(id);
+    if(!user){
+        throw notFound("User not found");
     }
-    return user;
-
-}
-
-export async function patchUserById(id: number, data: { name?: string; email?: string }) {
-    const user = await patchUser(id, data);
-    if (!user) {
-        throw new Error("user not found");
+    if(data.email && data.email !== user.email){
+        const existingUser = await findByEmail(data.email);
+        if(existingUser){
+            throw conflict("User already exists");
+        }
     }
-
-    return user;
+    return update(id,data);
 }
+
+
+export async function deleteUser(id: number) {
+    const user = await getById(id);
+    if (!user) {
+        throw notFound("User not found");
+    }
+    return remove(id);
+}
+
+

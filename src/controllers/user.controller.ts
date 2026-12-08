@@ -1,4 +1,9 @@
-import { findAllUsers as findAllUsersService, findById as findByIdService, createUserById as CreateUserService, deleteUserById as deleteUserService, updateUserById, patchUserById } from "../services/user.services.js";
+import { findAllUsers as findAllUsersService,
+    findById as findByIdService, 
+    deleteUser as deleteUserService, 
+    updateUser as updateUserService, 
+    createUser as CreateUserService
+    } from "../services/user.services.js";
 import {  Request, Response } from "express";
 import { sendSuccess } from "../utils/api-response.js";
 
@@ -13,27 +18,20 @@ export async function findById(req: Request, res: Response) {
 }
 
 export async function CreateUser(req: Request, res: Response) {
-    const { name, email } = req.body;
-    const response = await CreateUserService(name, email);
-    res.json(response);
+    const newUser = await CreateUserService(req.body);
+    sendSuccess(res, newUser, 201, "User created successfully");
 }
 
-export async function deleteUser(req: Request, res: Response) {
-    const { id } = req.params;
-    const response = await deleteUserService(Number(id));
-    res.json(response);
-}
 
 export async function updateUser(req: Request, res: Response) {
-    const id = Number(req.params.id);
-    const { name, email } = req.body;
-    const response = await updateUserById(id, name, email);
-    res.json(response);
+    const {id} = req.params;
+    const updateUser = await updateUserService(Number(id), req.body);
+    sendSuccess(res,updateUser, 200, "User updated successfully")
+}
+export async function deleteUser(req: Request, res: Response) {
+    const { id } = req.params;
+    const deleteUser = await deleteUserService(Number(id));
+    sendSuccess(res, deleteUser,200, "User deleted successfully");
 }
 
-export async function patchUser(req: Request, res: Response) {
-    const id = Number(req.params.id);
-    const { name, email } = req.body ?? {}
-    const response = await patchUserById(id, { name, email });
-    res.json(response);
-}
+
